@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeUz Pro - Python, Java, JavaScript, SQL, C++ tillarini interaktiv o'rganish platformasi">
+    <meta name="keywords" content="dasturlash, python, java, javascript, sql, c++, o'rganish, kod, kurs, tutorial">
+    <meta name="author" content="CodeUz Pro Team">
+    <meta name="theme-color" content="#0a192f">
+    <title>CodeUz Pro | Dasturlash Maktabi</title>
+    <style>
+        /* =========================================
+           CSS VARIABLES & THEME CONFIGURATION
+           ========================================= */
+        :root {
+            --bg-deep: #020617;
+            --bg-mid: #0a192f;
+            --bg-light: #0f172a;
+            --bg-panel: rgba(10, 25, 47, 0.75);
+            --bg-input: rgba(15, 23, 42, 0.6);
+            --border-main: rgba(255, 102, 178, 0.25);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-focus: rgba(255, 102, 178, 0.6);
+            
+            --text-main: #e2e8f0;
+            --text-heading: #ff66b2;
+            --text-code: #00ff88;
+            --text-muted: #94a3b8;
+            --text-success: #22c55e;
+            --text-warning: #f59e0b;
+            --text-error: #ef4444;
+            --text-info: #3b82f6;
+            
+            --accent-pink: #ff66b2;
+            --accent-green: #00ff88;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f97316;
+            
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow-lg: 0 16px 64px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 20px rgba(255, 102, 178, 0.3);
+            --shadow-code: 0 4px 16px rgba(0,0,0,0.6);
+            
+            --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'Fira Code', 'Consolas', 'Courier New', 'JetBrains Mono', monospace;
+            
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms ease;
+            --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --spacing-3xl: 64px;
+            
+            --header-height: 72px;
+            --nav-height: 64px;
+            --sidebar-width: 280px;
+        }
+
+        /* =========================================
+           RESET & BASE STYLES
+           ========================================= */
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 50%, #001a33 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        ::selection {
+            background: var(--accent-pink);
+            color: var(--bg-deep);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px; height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+            border-radius: var(--radius-full);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-pink);
+            border-radius: var(--radius-full);
+            border: 2px solid var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-heading);
+        }
+        
+        img, svg, video {
+            max-width: 100%; height: auto; display: block;
+        }
+        
+        button, input, select, textarea {
+            font: inherit; color: inherit;
+        }
+        
+        /* =========================================
+           LAYOUT & STRUCTURE
+           ========================================= */
+        .app-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: linear-gradient(180deg, rgba(2,6,23,0.95), rgba(10,25,47,0.85));
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-main);
+            padding: var(--spacing-md) var(--spacing-lg);
+            height: var(--header-height);
+        }
+        
+        .header-inner {
+            max-width: 1280px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: var(--spacing-md);
+        }
+        
+        .logo {
+            font-size: 1.8rem; font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-green));
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; letter-spacing: -0.5px;
+            text-decoration: none; display: flex; align-items: center; gap: var(--spacing-sm);
+        }
+        
+        .search-box {
+            position: relative; width: 320px; max-width: 100%;
+        }
+        
+        .search-input {
+            width: 100%; padding: 0.7rem 1rem 0.7rem 2.8rem;
+            background: var(--bg-input); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full); color: var(--text-main);
+            font-size: 0.95rem; transition: var(--transition-normal);
+        }
+        
+        .search-input:focus {
+            outline: none; border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(255,102,178,0.2);
+        }
+        
+        .search-input::placeholder { color: var(--text-muted); }
+        
+        .search-icon {
+            position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); pointer-events: none; font-size: 1.1rem;
+        }
+        
+        .header-actions {
+            display: flex; gap: var(--spacing-sm); align-items: center;
+        }
+        
+        .nav-tabs {
+            background: rgba(0,0,0,0.2); backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--border-main);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            position: sticky; top: var(--header-height); z-index: 999;
+            overflow-x: auto; white-space: nowrap;
+            height: var(--nav-height);
+        }
+        
+        .nav-inner {
+            max-width: 1280px; margin: 0 auto;
+            display: flex; gap: var(--spacing-sm);
+        }
+        
+        .tab-btn {
+            background: transparent; border: 1.5px solid var(--border-subtle);
+            color: var(--text-main); padding: 0.55rem 1.2rem; cursor: pointer;
+            border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem;
+            transition: var(--transition-normal); position: relative;
+            display: flex; align-items: center; gap: var(--spacing-xs);
+        }
+        
+        .tab-btn:hover { border-color: var(--accent-pink); color: var(--accent-pink); transform: translateY(-2px); }
+        .tab-btn.active {
+            background: var(--accent-pink); color: var(--bg-deep);
+            border-color: var(--accent-pink); box-shadow: var(--shadow-glow);
+        }
+        
+        .main-container {
+            max-width: 1280px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-md);
+            display: grid; grid-template-columns: var(--sidebar-width) 1fr; gap: var(--spacing-xl);
+        }
+        
+        @media (max-width: 900px) {
+            .main-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; margin-bottom: var(--spacing-xl); }
+        }
+        
+        .content-area { min-width: 0; }
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(0,255,136,0.3); }
+            50% { box-shadow: 0 0 15px rgba(0,255,136,0.6); }
+        }
+        
+        /* =========================================
+           CARDS & COMPONENTS
+           ========================================= */
+        .card {
+            background: var(--bg-panel); border: 1px solid var(--border-main);
+            border-radius: var(--radius-lg); padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg); backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-md); transition: var(--transition-normal);
+            position: relative; overflow: hidden;
+        }
+        
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent-pink), var(--accent-green));
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        }
+        
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md); flex-wrap: wrap; gap: var(--spacing-sm); }
+        .card-title { font-size: 1.4rem; color: var(--text-heading); font-weight: 700; }
+        .card-badge {
+            background: rgba(0,255,136,0.15); color: var(--accent-green);
+            padding: 0.3rem 0.8rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600;
+        }
+        
+        .card p { margin-bottom: 0.8rem; color: var(--text-main); }
+        .card ul { padding-left: var(--spacing-md); list-style: none; }
+        .card li { position: relative; padding-left: var(--spacing-lg); margin-bottom: 0.6rem; color: var(--accent-green); }
+        .card li::before {
+            content: '▸'; position: absolute; left: 0; color: var(--accent-pink); font-weight: bold;
+        }
+        
+        /* Code Blocks */
+        .code-block {
+            background: #030712; border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md); padding: var(--spacing-md);
+            overflow-x: auto; margin: var(--spacing-md) 0; position: relative;
+            font-family: var(--font-mono); box-shadow: var(--shadow-code);
+        }
+        
+        .code-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: var(--spacing-sm); border-bottom: 1px dashed var(--border-subtle);
+            padding-bottom: var(--spacing-sm);
+        }
+        
+        .lang-label {
+            background: rgba(255,102,178,0.2); color: var(--accent-pink);
+            padding: 0.2rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;
+        }
+        
+        .copy-btn {
+            background: transparent; border: 1px solid var(--accent-pink);
+            color: var(--accent-pink); padding: 0.4rem 0.8rem; border-radius: var(--radius-sm);
+            cursor: pointer; font-size: 0.8rem; transition: var(--transition-fast);
+        }
+        
+        .copy-btn:hover { background: var(--accent-pink); color: var(--bg-deep); }
+        
+        pre { margin: 0; white-space: pre; overflow-x: auto; }
+        code { color: var(--accent-green); font-size: 0.92rem; display: block; line-height: 1.5; }
+        code .comment { color: #6b7280; font-style: italic; }
+        code .string { color: #a3e635; }
+        code .number { color: #f472b6; }
+        code .keyword { color: #60a5fa; font-weight: bold; }
+        
+        .run-btn {
+            background: linear-gradient(135deg, var(--accent-green), #00cc6a);
+            color: var(--bg-deep); border: none; padding: 0.65rem 1.3rem;
+            border-radius: var(--radius-md); cursor: pointer; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 8px; transition: var(--transition-normal);
+            box-shadow: 0 4px 12px rgba(0,255,136,0.3);
+        }
+        
+        .run-btn:hover { transform: scale(1.03); box-shadow: 0 0 20px rgba(0,255,136,0.5); }
+        .run-btn:active { transform: scale(0.98); }
+        
+        .terminal {
+            background: #000; border: 1px dashed var(--accent-green);
+            border-radius: var(--radius-md); padding: var(--spacing-md); margin-top: var(--spacing-md);
+            font-family: var(--font-mono); color: var(--accent-green);
+            min-height: 100px; display: none; white-space: pre-wrap;
+            position: relative;
+        }
+        .terminal.active { display: block; animation: blinkIn 0.3s ease; }
+        .terminal::before {
+            content: '$'; position: absolute; left: var(--spacing-md); top: var(--spacing-md); color: var(--accent-pink);
+        }
+        
+        @keyframes blinkIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Quizzes */
+        .quiz-container {
+            background: rgba(255,102,178,0.08); border: 1px solid var(--border-main);
+            padding: var(--spacing-lg); border-radius: var(--radius-md); margin-top: var(--spacing-lg);
+            transition: var(--transition-normal);
+        }
+        .quiz-container:hover { border-color: var(--accent-pink); }
+        .quiz-question { font-weight: 700; color: var(--text-heading); margin-bottom: var(--spacing-md); font-size: 1.05rem; }
+        .quiz-options { display: grid; gap: var(--spacing-sm); }
+        .quiz-opt {
+            display: flex; align-items: center; gap: var(--spacing-sm); padding: 0.7rem;
+            border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition-fast);
+            background: rgba(255,255,255,0.04); border: 1px solid transparent;
+        }
+        .quiz-opt:hover { background: rgba(255,102,178,0.12); border-color: var(--border-main); }
+        .quiz-opt.correct { background: rgba(0,255,136,0.18); border-color: var(--accent-green); }
+        .quiz-opt.wrong { background: rgba(239,68,68,0.18); border-color: var(--text-error); }
+        .quiz-opt input { display: none; }
+        .quiz-result { margin-top: 0.8rem; font-weight: 600; min-height: 1.2rem; }
+        
+        /* Progress & Sidebar */
+        .sidebar {
+            background: var(--bg-panel); border: 1px solid var(--border-main);
+            border-radius: var(--radius-lg); padding: var(--spacing-lg);
+            height: fit-content; position: sticky; top: 160px;
+        }
+        .sidebar h3 { color: var(--text-heading); margin-bottom: var(--spacing-md); font-size: 1.2rem; }
+        .progress-item { display: flex; justify-content: space-between; padding: 0.7rem 0; border-bottom: 1px dashed var(--border-subtle); }
+        .progress-item:last-child { border-bottom: none; }
+        .progress-label { color: var(--text-main); }
+        .progress-val { color: var(--accent-green); font-weight: 700; }
+        .stats-box {
+            margin-top: var(--spacing-lg); background: rgba(0,255,136,0.08);
+            border: 1px solid rgba(0,255,136,0.3); padding: var(--spacing-md); border-radius: var(--radius-md);
+        }
+        .stats-box h4 { color: var(--accent-green); margin-bottom: var(--spacing-sm); }
+        .progress-bar-bg {
+            width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-top: var(--spacing-sm);
+        }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-pink), var(--accent-green)); width: 0%; transition: width 0.4s ease; }
+        
+        /* Modals & Overlays */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(6px); z-index: 2000; display: none;
+            justify-content: center; align-items: center; padding: var(--spacing-md);
+        }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        .modal {
+            background: var(--bg-mid); border: 1px solid var(--border-main);
+            border-radius: var(--radius-lg); padding: var(--spacing-xl);
+            max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg); }
+        .modal-title { color: var(--text-heading); font-size: 1.4rem; }
+        .close-btn {
+            background: transparent; border: none; color: var(--text-muted);
+            font-size: 1.5rem; cursor: pointer; transition: var(--transition-fast);
+            width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+        }
+        .close-btn:hover { color: var(--text-error); background: rgba(255,255,255,0.1); }
+        
+        /* Glossary & Roadmap */
+        .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-md); }
+        .glossary-item { background: var(--bg-panel); border: 1px solid var(--border-subtle); padding: var(--spacing-md); border-radius: var(--radius-md); transition: var(--transition-normal); }
+        .glossary-item:hover { border-color: var(--accent-pink); transform: translateY(-3px); }
+        .glossary-term { color: var(--accent-pink); font-weight: 700; margin-bottom: var(--spacing-xs); }
+        
+        .roadmap-step { display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md); }
+        .step-num {
+            background: var(--accent-pink); color: var(--bg-deep); width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; flex-shrink: 0; font-size: 1.1rem;
+        }
+        .step-content { padding-top: var(--spacing-xs); }
+        .step-content h4 { color: var(--text-main); margin-bottom: var(--spacing-xs); }
+        
+        /* Profile & Settings */
+        .profile-header { display: flex; gap: var(--spacing-lg); align-items: center; margin-bottom: var(--spacing-xl); flex-wrap: wrap; }
+        .avatar {
+            width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-pink), var(--accent-green));
+            display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--bg-deep); font-weight: bold;
+        }
+        .profile-info h3 { color: var(--text-heading); font-size: 1.5rem; margin-bottom: var(--spacing-xs); }
+        .profile-info p { color: var(--text-muted); font-size: 0.95rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-xl); }
+        .stat-card { background: var(--bg-panel); border: 1px solid var(--border-subtle); padding: var(--spacing-md); border-radius: var(--radius-md); text-align: center; }
+        .stat-value { font-size: 1.8rem; font-weight: 800; color: var(--accent-green); margin-bottom: var(--spacing-xs); }
+        .stat-label { color: var(--text-muted); font-size: 0.85rem; }
+        
+        .settings-group { margin-bottom: var(--spacing-xl); }
+        .settings-group h4 { color: var(--text-heading); margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--border-main); padding-bottom: var(--spacing-sm); }
+        .setting-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md); flex-wrap: wrap; gap: var(--spacing-sm); }
+        .toggle-switch { position: relative; width: 48px; height: 26px; background: rgba(255,255,255,0.1); border-radius: 13px; cursor: pointer; transition: var(--transition-normal); }
+        .toggle-switch.active { background: var(--accent-green); }
+        .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; background: white; border-radius: 50%; transition: var(--transition-normal); }
+        .toggle-switch.active::after { left: 24px; }
+        
+        /* Footer & Utilities */
+        .app-footer {
+            text-align: center; padding: var(--spacing-2xl) var(--spacing-md); color: var(--text-muted);
+            border-top: 1px solid var(--border-main); margin-top: var(--spacing-3xl);
+        }
+        
+        .badge { display: inline-flex; align-items: center; gap: var(--spacing-xs); padding: 0.3rem 0.8rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; margin: var(--spacing-xs); }
+        .badge-pink { background: rgba(255,102,178,0.2); color: var(--accent-pink); border: 1px solid rgba(255,102,178,0.3); }
+        .badge-green { background: rgba(0,255,136,0.2); color: var(--accent-green); border: 1px solid rgba(0,255,136,0.3); }
+        .badge-blue { background: rgba(59,130,246,0.2); color: var(--accent-blue); border: 1px solid rgba(59,130,246,0.3); }
+        .badge-orange { background: rgba(249,115,22,0.2); color: var(--accent-orange); border: 1px solid rgba(249,115,22,0.3); }
+        
+        .tooltip {
+            position: absolute; background: var(--bg-deep); border: 1px solid var(--border-main);
+            padding: 0.5rem 0.8rem; border-radius: var(--radius-sm); font-size: 0.8rem;
+            color: var(--text-main); pointer-events: none; opacity: 0; transition: opacity 0.2s;
+            z-index: 500; white-space: nowrap; box-shadow: var(--shadow-md);
+        }
+        .tooltip.show { opacity: 1; }
+        
+        .loading-spinner {
+            width: 20px; height: 20px; border: 2px solid rgba(255,102,178,0.3);
+            border-top-color: var(--accent-pink); border-radius: 50%;
+            animation: spin 0.8s linear infinite; display: inline-block; vertical-align: middle; margin-right: var(--spacing-sm);
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .notification {
+            position: fixed; bottom: var(--spacing-xl); right: var(--spacing-xl);
+            background: var(--bg-mid); border: 1px solid var(--border-main);
+            padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg); z-index: 3000; display: flex; align-items: center; gap: var(--spacing-sm);
+            transform: translateY(100px); opacity: 0; transition: var(--transition-normal);
+        }
+        .notification.show { transform: translateY(0); opacity: 1; }
+        
+        /* Accessibility */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+        }
+        :focus-visible {
+            outline: 2px solid var(--accent-pink); outline-offset: 2px;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body { background: #fff; color: #000; }
+            .nav-tabs, .sidebar, .run-btn, .modal-overlay, .notification, .search-box { display: none; }
+            .card { break-inside: avoid; border: 1px solid #ccc; background: #fff; box-shadow: none; color: #000; }
+            .code-block { background: #f8f9fa; border: 1px solid #ddd; }
+            code { color: #333; }
+        }
+        
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .main-container { grid-template-columns: 240px 1fr; }
+        }
+        @media (max-width: 768px) {
+            .header-inner { flex-direction: column; align-items: stretch; }
+            .search-box { width: 100%; }
+            .nav-inner { gap: var(--spacing-xs); }
+            .tab-btn { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+            .card { padding: var(--spacing-md); }
+            .glossary-grid { grid-template-columns: 1fr; }
+            .profile-header { flex-direction: column; text-align: center; }
+            .avatar { margin: 0 auto; }
+        }
+        @media (max-width: 480px) {
+            .logo { font-size: 1.5rem; }
+            .tab-btn { flex: 1 1 auto; text-align: center; }
+            .settings-group { padding: var(--spacing-sm); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-inner">
+            <a href="#" class="logo" aria-label="CodeUz Pro Bosh Sahifa">💻 CodeUz Pro</a>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Dars, til yoki kalit so'z qidirish..." aria-label="Qidiruv">
+            </div>
+            <div class="header-actions">
+                <button class="copy-btn" id="themeToggle" aria-label="Rejim almashtirish">🌙</button>
+                <button class="copy-btn" id="helpBtn" aria-label="Yordam">❓</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-tabs" aria-label="Asosiy navigatsiya">
+        <div class="nav-inner" id="navTabs">
+            <button class="tab-btn active" data-target="python">Python</button>
+            <button class="tab-btn" data-target="java">Java</button>
+            <button class="tab-btn" data-target="javascript">JavaScript</button>
+            <button class="tab-btn" data-target="sql">SQL</button>
+            <button class="tab-btn" data-target="cpp">C++</button>
+            <button class="tab-btn" data-target="roadmap">🗺️ Yo'l Xaritasi</button>
+            <button class="tab-btn" data-target="glossary">📖 Lug'at</button>
+            <button class="tab-btn" data-target="profile">👤 Profil</button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        <aside class="sidebar" aria-label="O'zlashtirish paneli">
+            <h3>📊 O'zlashtirish Holati</h3>
+            <div class="progress-item"><span class="progress-label">Python</span><span class="progress-val" id="prog-python">0%</span></div>
+            <div class="progress-item"><span class="progress-label">Java</span><span class="progress-val" id="prog-java">0%</span></div>
+            <div class="progress-item"><span class="progress-label">JavaScript</span><span class="progress-val" id="prog-js">0%</span></div>
+            <div class="progress-item"><span class="progress-label">SQL</span><span class="progress-val" id="prog-sql">0%</span></div>
+            <div class="progress-item"><span class="progress-label">C++</span><span class="progress-val" id="prog-cpp">0%</span></div>
+            <div class="progress-item"><span class="progress-label">Testlar</span><span class="progress-val" id="prog-test">0%</span></div>
+            
+            <div class="stats-box">
+                <h4>🎯 Kunlik Maqsad</h4>
+                <p id="dailyGoal">Kuniga kamida 2 dars va 3 test yeching.</p>
+                <div class="progress-bar-bg"><div id="dailyBar" class="progress-bar-fill"></div></div>
+                <p style="margin-top:var(--spacing-sm); font-size:0.8rem; color:var(--text-muted);"><span id="dailyCount">0</span>/5 amal bajarildi</p>
+            </div>
+        </aside>
+
+        <div class="content-area" id="contentArea">
+            
+            <!-- PYTHON SECTION -->
+            <section id="python" class="section active" aria-label="Python darslari">
+                <div class="card" data-lesson="py1">
+                    <div class="card-header"><span class="card-title">🐍 1. Pythonga Kirish</span><span class="card-badge">Boshlang'ich</span></div>
+                    <p>Python – o'qish va yozish oson, sun'iy intellekt, veb-dasturlash va ma'lumotlar tahlilida yetakchi til. U interpretatsiya qilinadi va dinamik tipizatsiyaga ega.</p>
+                    <ul>
+                        <li>Fayl kengaytmasi: <code>.py</code></li>
+                        <li>Ijro: <code>python fayl.py</code></li>
+                        <li>Rasmiy sayt: python.org</li>
+                        <li>Platforma: Windows, macOS, Linux</li>
+                    </ul>
+                </div>
+                <div class="card" data-lesson="py2">
+                    <div class="card-header"><span class="card-title">📝 2. Dastlabki Kod</span></div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">Python</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code><span class="comment"># Salom dunyo</span>
+<span class="keyword">print</span>(<span class="string">"Salom, Python!"</span>)
+
+<span class="comment"># O'zgaruvchilar</span>
+ism = <span class="string">"Aziz"</span>
+yosh = <span class="number">20</span>
+<span class="keyword">print</span>(<span class="string">f"{ism}ning yoshi {yosh} da."</span>)</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'py1')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="card" data-lesson="py3">
+                    <div class="card-header"><span class="card-title">🔁 3. Shartlar va Tsikllar</span></div>
+                    <p><code>if/elif/else</code> mantiqiy oqimni boshqaradi. <code>for</code> va <code>while</code> takrorlash uchun.</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">Python</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code>baho = <span class="number">85</span>
+<span class="keyword">if</span> baho >= <span class="number">90</span>:
+    <span class="keyword">print</span>(<span class="string">"A"</span>)
+<span class="keyword">elif</span> baho >= <span class="number">75</span>:
+    <span class="keyword">print</span>(<span class="string">"B"</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"Qayta topshiring"</span>)
+
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="keyword">range</span>(<span class="number">3</span>):
+    <span class="keyword">print</span>(<span class="string">f"Qadam: {i+1}"</span>)</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'py2')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="card" data-lesson="py4">
+                    <div class="card-header"><span class="card-title">📦 4. Funksiyalar va Modullar</span></div>
+                    <p>Funksiyalar kodni qayta ishlatish imkonini beradi. Modullar tayyor kutubxonalar.</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">Python</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code><span class="keyword">import</span> math
+
+<span class="keyword">def</span> <span class="keyword">doiraYuzasi</span>(radius):
+    <span class="keyword">return</span> math.pi * radius ** <span class="number">2</span>
+
+<span class="keyword">print</span>(<span class="string">f"Yuzasi: {doiraYuzasi(5):.2f}"</span>)</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'py3')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="quiz-container" data-quiz="python">
+                    <div class="quiz-question">❓ Python qaysi turdagi til hisoblanadi?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_py1"> Faqat veb uchun</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, true)"><input type="radio" name="q_py1"> Interpretatsiya qilinadigan, dinamik tipli</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_py1"> Faqat C++ kodi bilan ishlaydi</label>
+                    </div>
+                    <div class="quiz-result"></div>
+                </div>
+            </section>
+
+            <!-- JAVA SECTION -->
+            <section id="java" class="section" aria-label="Java darslari">
+                <div class="card" data-lesson="j1">
+                    <div class="card-header"><span class="card-title">☕ 1. Java Asoslari</span><span class="card-badge">OOP</span></div>
+                    <p>Java – "bir marta yozing, hamma joyda ishlating". Kuchli tipizatsiya, xavfsizlik va platforma mustaqilligi bilan mashhur.</p>
+                    <ul>
+                        <li>Fayl kengaytmasi: <code>.java</code></li>
+                        <li>Kompilyatsiya: <code>javac</code>, Ishga tushirish: <code>java</code></li>
+                        <li>JVM (Java Virtual Machine) orqali ishlaydi</li>
+                    </ul>
+                </div>
+                <div class="card" data-lesson="j2">
+                    <div class="card-header"><span class="card-title">🏗️ 2. Sintaksis va Tuzilma</span></div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">Java</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code><span class="keyword">public class</span> Main {
+    <span class="keyword">public static void</span> main(String[] args) {
+        System.out.<span class="keyword">println</span>(<span class="string">"Salom, Java!"</span>);
+        
+        <span class="keyword">int</span> yosh = <span class="number">25</span>;
+        String ism = <span class="string">"Zarina"</span>;
+        System.out.<span class="keyword">println</span>(ism + <span class="string">"ning yoshi "</span> + yosh);
+    }
+}</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'j1')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="card" data-lesson="j3">
+                    <div class="card-header"><span class="card-title">📐 3. Massivlar va Tsikllar</span></div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">Java</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code>String[] tillar = {<span class="string">"Java"</span>, <span class="string">"Python"</span>, <span class="string">"JS"</span>};
+<span class="keyword">for</span>(String t : tillar) {
+    System.out.<span class="keyword">println</span>(<span class="string">"O'rganilmoqda: "</span> + t);
+}</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'j2')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="quiz-container" data-quiz="java">
+                    <div class="quiz-question">❓ Java dasturi qaysi fayl formatida saqlanadi?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_j1"> .py</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, true)"><input type="radio" name="q_j1"> .java</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_j1"> .html</label>
+                    </div>
+                    <div class="quiz-result"></div>
+                </div>
+            </section>
+
+            <!-- JAVASCRIPT SECTION -->
+            <section id="javascript" class="section" aria-label="JavaScript darslari">
+                <div class="card" data-lesson="js1">
+                    <div class="card-header"><span class="card-title">🌐 1. JavaScriptga Kirish</span><span class="card-badge">Veb</span></div>
+                    <p>JavaScript – brauzerda ishlaydigan yagona til. Hozirda Node.js orqali server tomonida ham ishlatiladi.</p>
+                    <ul>
+                        <li>Fayl kengaytmasi: <code>.js</code></li>
+                        <li>Brauzerda: <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></li>
+                        <li>Node.js da: <code>node app.js</code></li>
+                    </ul>
+                </div>
+                <div class="card" data-lesson="js2">
+                    <div class="card-header"><span class="card-title">⚡ 2. O'zgaruvchilar va Funksiyalar</span></div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">JavaScript</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code><span class="keyword">const</span> PI = <span class="number">3.14</span>;
+<span class="keyword">let</span> radius = <span class="number">5</span>;
+
+<span class="keyword">function</span> <span class="keyword">doiraYuzasi</span>(r) {
+    <span class="keyword">return</span> PI * r * r;
+}
+
+console.<span class="keyword">log</span>(<span class="string">`Yuzasi: ${<span class="keyword">doiraYuzasi</span>(radius)}`</span>);</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'js1')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="card" data-lesson="js3">
+                    <div class="card-header"><span class="card-title">🎛️ 3. DOM va Hodisalar</span></div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">JavaScript</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code>document.<span class="keyword">getElementById</span>(<span class="string">"btn"</span>).<span class="keyword">addEventListener</span>(<span class="string">"click"</span>, () => {
+    document.body.style.background = <span class="string">"#0f172a"</span>;
+    console.<span class="keyword">log</span>(<span class="string">"Fon o'zgardi!"</span>);
+});</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'js2')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="quiz-container" data-quiz="js">
+                    <div class="quiz-question">❓ DOM nima?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, true)"><input type="radio" name="q_js1"> Hujjat Ob'ekt Modeli (HTML daraxti)</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_js1"> Ma'lumotlar bazasi tizimi</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_js1"> Server dasturiy ta'minoti</label>
+                    </div>
+                    <div class="quiz-result"></div>
+                </div>
+            </section>
+
+            <!-- SQL SECTION -->
+            <section id="sql" class="section" aria-label="SQL darslari">
+                <div class="card" data-lesson="sql1">
+                    <div class="card-header"><span class="card-title">🗄️ 1. SQL Asoslari</span><span class="card-badge">Database</span></div>
+                    <p>SQL (Structured Query Language) – ma'lumotlar bazasidan ma'lumot olish, qo'shish, yangilash va o'chirish uchun ishlatiladi.</p>
+                    <ul>
+                        <li>RDBMS: MySQL, PostgreSQL, SQLite, Oracle</li>
+                        <li>Asosiy buyruqlar: SELECT, INSERT, UPDATE, DELETE</li>
+                    </ul>
+                </div>
+                <div class="card" data-lesson="sql2">
+                    <div class="card-header"><span class="card-title">📝 2. Asosiy Buyruqlar</span></div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">SQL</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code><span class="comment">-- Jadval yaratish</span>
+<span class="keyword">CREATE TABLE</span> users (
+    id <span class="keyword">INT PRIMARY KEY</span>,
+    name <span class="keyword">VARCHAR</span>(<span class="number">50</span>),
+    age <span class="keyword">INT</span>
+);
+
+<span class="comment">-- Ma'lumot qo'shish</span>
+<span class="keyword">INSERT INTO</span> users (id, name, age) <span class="keyword">VALUES</span> (<span class="number">1</span>, <span class="string">'Ali'</span>, <span class="number">22</span>);
+
+<span class="comment">-- Ma'lumot olish</span>
+<span class="keyword">SELECT</span> name, age <span class="keyword">FROM</span> users <span class="keyword">WHERE</span> age > <span class="number">20</span>;</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'sql1')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="quiz-container" data-quiz="sql">
+                    <div class="quiz-question">❓ SELECT buyrug'i nima uchun ishlatiladi?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, true)"><input type="radio" name="q_sql1"> Ma'lumotlarni o'qish/ko'rish</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_sql1"> Yangi jadval yaratish</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_sql1"> Foydalanuvchi parolini o'zgartirish</label>
+                    </div>
+                    <div class="quiz-result"></div>
+                </div>
+            </section>
+
+            <!-- C++ SECTION -->
+            <section id="cpp" class="section" aria-label="C++ darslari">
+                <div class="card" data-lesson="cpp1">
+                    <div class="card-header"><span class="card-title">🚀 1. C++ga Kirish</span><span class="card-badge">Yuqori tezlik</span></div>
+                    <p>C++ – tizim dasturlash, o'yin dvigatellari va yuqori unumli ilovalar uchun mo'ljallangan kuchli til. Xotirani to'g'ridan-to'g'ri boshqaradi.</p>
+                    <ul>
+                        <li>Fayl kengaytmasi: <code>.cpp</code> yoki <code>.cxx</code></li>
+                        <li>Kompilyator: g++, clang++, MSVC</li>
+                        <li>Standart kutubxona: <code>&lt;iostream&gt;</code>, <code>&lt;vector&gt;</code></li>
+                    </ul>
+                </div>
+                <div class="card" data-lesson="cpp2">
+                    <div class="card-header"><span class="card-title">⚙️ 2. Sintaksis va Kiritish/Chiqarish</span></div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="lang-label">C++</span>
+                            <button class="copy-btn" onclick="App.copy(this)">Nusxalash</button>
+                        </div>
+                        <pre><code><span class="keyword">#include</span> &lt;iostream&gt;
+<span class="keyword">using namespace</span> std;
+
+<span class="keyword">int</span> main() {
+    <span class="keyword">int</span> yosh;
+    cout &lt;&lt; <span class="string">"Yoshingizni kiriting: "</span>;
+    cin &gt;&gt; yosh;
+    cout &lt;&lt; <span class="string">"Siz "</span> &lt;&lt; yosh &lt;&lt; <span class="string">" yoshdasiz."</span> &lt;&lt; endl;
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+                    </div>
+                    <button class="run-btn" onclick="App.runCode(this, 'cpp1')">▶ Ishga tushirish</button>
+                    <div class="terminal" aria-live="polite"></div>
+                </div>
+                <div class="quiz-container" data-quiz="cpp">
+                    <div class="quiz-question">❓ C++ qaysi tilning vorisi hisoblanadi?</div>
+                    <div class="quiz-options">
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, true)"><input type="radio" name="q_cpp1"> C tili</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_cpp1"> Java</label>
+                        <label class="quiz-opt" onclick="App.checkQuiz(this, false)"><input type="radio" name="q_cpp1"> Python</label>
+                    </div>
+                    <div class="quiz-result"></div>
+                </div>
+            </section>
+
+            <!-- ROADMAP SECTION -->
+            <section id="roadmap" class="section" aria-label="Yo'l xaritasi">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🗺️ Dasturchi Yo'l Xaritasi</span></div>
+                    <p>Quyidagi bosqichlarni ketma-ketlikda o'tishingiz tavsiya etiladi:</p>
+                    <div class="roadmap-step"><div class="step-num">1</div><div class="step-content"><h4>Asoslar</h4><p>Algoritmlar, sintaksis, o'zgaruvchilar, shartlar, tsikllar, funksiyalar</p></div></div>
+                    <div class="roadmap-step"><div class="step-num">2</div><div class="step-content"><h4>OOP & Strukturaviy dasturlash</h4><p>Sinflar, obyekt, meros, polimorfizm, inkapsulyatsiya, interfeyslar</p></div></div>
+                    <div class="roadmap-step"><div class="step-num">3</div><div class="step-content"><h4>Ma'lumotlar Tuzilmasi</h4><p>Massivlar, bog'liq ro'yxatlar, stek, navbat, daraxtlar, grafiklar, xesh-jadvallar</p></div></div>
+                    <div class="roadmap-step"><div class="step-num">4</div><div class="step-content"><h4>Algoritmlar</h4><p>Qidirish (binary), saralash (quick, merge), rekursiya, dinamik dasturlash, greedy</p></div></div>
+                    <div class="roadmap-step"><div class="step-num">5</div><div class="step-content"><h4>Versiyalarni boshqarish</h4><p>Git, GitHub, commit, branch, merge, pull request, conflict hal qilish</p></div></div>
+                    <div class="roadmap-step"><div class="step-num">6</div><div class="step-content"><h4>Web & API</h4><p>HTML/CSS, HTTP/HTTPS, REST, JSON, fetch/AJAX, backend asoslari</p></div></div>
+                    <div class="roadmap-step"><div class="step-num">7</div><div class="step-content"><h4>DevOps & Cloud</h4><p>Docker, CI/CD, AWS/Azure, serverless, monitoring, logging</p></div></div>
+                </div>
+            </section>
+
+            <!-- GLOSSARY SECTION -->
+            <section id="glossary" class="section" aria-label="Lug'at">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">📖 Dasturlash Lug'ati</span></div>
+                    <input type="text" id="glossarySearch" class="search-input" placeholder="Atama qidirish..." style="margin-bottom:var(--spacing-md); width:100%;">
+                    <div class="glossary-grid" id="glossaryGrid">
+                        <div class="glossary-item"><div class="glossary-term">API</div><div>Application Programming Interface - dasturlar o'rtasidagi aloqa vositasi</div></div>
+                        <div class="glossary-item"><div class="glossary-term">OOP</div><div>Obyektga Yo'naltirilgan Dasturlash - kodni ob'ektlar orqali tashkil etish</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Git</div><div>Versiyalarni boshqarish tizimi - kod o'zgarishlarini kuzatish</div></div>
+                        <div class="glossary-item"><div class="glossary-term">CLI</div><div>Command Line Interface - buyruqlar satri orqali ishlash</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Framework</div><div>Dastur yaratish uchun tayyor asos va qoidalar to'plami</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Debug</div><div>Xatolarni aniqlash va tuzatish jarayoni</div></div>
+                        <div class="glossary-item"><div class="glossary-term">IDE</div><div>Integrated Development Environment - dasturlash muhiti (VS Code, PyCharm)</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Compiler</div><div>Yuqori darajali kodni mashina kodiga o'giruvchi dastur</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Interpreter</div><div>Kodni satrma-satr o'qib, darhol ijro etuvchi dastur</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Database</div><div>Tuzilgan ma'lumotlar to'plami (SQL, NoSQL)</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Frontend</div><div>Foydalanuvchi ko'radigan qism (HTML, CSS, JS)</div></div>
+                        <div class="glossary-item"><div class="glossary-term">Backend</div><div>Server tomonidagi mantiq va ma'lumotlar bazasi (Python, Java, Node)</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE SECTION -->
+            <section id="profile" class="section" aria-label="Profil">
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="avatar">👤</div>
+                        <div class="profile-info">
+                            <h3 id="userName">Mehmon</h3>
+                            <p id="joinDate">Ro'yxatdan o'tgan: -</p>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-value" id="totalScore">0</div><div class="stat-label">Jami ball</div></div>
+                        <div class="stat-card"><div class="stat-value" id="testsCompleted">0</div><div class="stat-label">Yechilgan testlar</div></div>
+                        <div class="stat-card"><div class="stat-value" id="lessonsViewed">0</div><div class="stat-label">Ko'rilgan darslar</div></div>
+                        <div class="stat-card"><div class="stat-value" id="currentStreak">0</div><div class="stat-label">Kunlik streak</div></div>
+                    </div>
+                    <div style="display:flex; gap:var(--spacing-md); flex-wrap:wrap;">
+                        <button class="run-btn" onclick="App.resetProgress()">🔄 Boshlab ketish</button>
+                        <button class="copy-btn" onclick="App.exportStats()">📥 Statistika yuklab olish</button>
+                        <button class="copy-btn" onclick="App.importStats()">📤 Statistika yuklash</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🏆 Yutuqlar</span></div>
+                    <div id="badgesContainer" style="display:flex; gap:var(--spacing-sm); flex-wrap:wrap;"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span class="card-title">⚙️ Sozlamalar</span></div>
+                    <div class="settings-group">
+                        <h4>Interfeys</h4>
+                        <div class="setting-row">
+                            <span>Animatsiyalar</span>
+                            <div class="toggle-switch active" id="toggleAnimations" onclick="App.toggleSetting(this, 'animations')"></div>
+                        </div>
+                        <div class="setting-row">
+                            <span>Tungi rejim (hozir faol)</span>
+                            <div class="toggle-switch active" id="toggleNightMode" onclick="App.toggleSetting(this, 'night')"></div>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h4>O'quv jarayoni</h4>
+                        <div class="setting-row">
+                            <span>Kunlik maqsad eslatmasi</span>
+                            <div class="toggle-switch active" id="toggleDaily" onclick="App.toggleSetting(this, 'daily')"></div>
+                        </div>
+                        <div class="setting-row">
+                            <span>Avto-saqlash</span>
+                            <div class="toggle-switch active" id="toggleAutoSave" onclick="App.toggleSetting(this, 'autosave')"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <p>© 2026 CodeUz Pro | Barcha huquqlar himoyalangan. 💻 Dasturlash – kelajak kaliti. 🚀</p>
+        <p style="margin-top:var(--spacing-sm); font-size:0.85rem; color:var(--text-muted);">
+            Klaviatura: <code>← →</code> tablar, <code>Ctrl+C</code> nusxalash, <code>Ctrl+K</code> qidiruv, <code>Esc</code> yopish
+        </p>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="helpTitle">❓ Yordam & Qo'llanma</h2>
+                <button class="close-btn" onclick="App.closeModal('helpModal')" aria-label="Yopish">&times;</button>
+            </div>
+            <p><strong>📖 Qanday foydalanish kerak?</strong></p>
+            <ul>
+                <li>Yuqoridagi tablardan tilni tanlang</li>
+                <li>Har bir darsda nazariya va amaliy kod mavjud</li>
+                <li>"Ishga tushirish" tugmasi virtual natija ko'rsatadi</li>
+                <li>Testlarni yeching, ballaringiz avtomatik saqlanadi</li>
+                <li>Ma'lumotlar brauzer xotirasida (localStorage) turadi</li>
+            </ul>
+            <p style="margin-top:var(--spacing-md);"><strong>⌨️ Tezkor tugmalar:</strong><br>
+               <code>Tab</code> - oldingi/keyingi bo'lim<br>
+               <code>Ctrl + C</code> - tanlangan kodni nusxalash<br>
+               <code>Ctrl + K</code> - qidiruv maydoniga o'tish<br>
+               <code>Esc</code> - modal oynani yopish<br>
+               <code>Ctrl + S</code> - progressni qo'lda saqlash</p>
+            <p style="margin-top:var(--spacing-md); color:var(--text-muted); font-size:0.9rem;">
+                Agar savollaringiz bo'lsa, <code>info@codeuz.pro</code> ga yozing yoki GitHub orqali bog'laning.
+            </p>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification" role="alert" aria-live="polite">
+        <span id="notifIcon">ℹ️</span>
+        <span id="notifText">Xabar</span>
+    </div>
+
+    <!-- MAIN APPLICATION LOGIC -->
+    <script>
+        /**
+         * CodeUz Pro - Asosiy Dastur Logikasi
+         * Vanilla JavaScript | ES6+ | localStorage | Event Delegation | Modular Pattern
+         * Versiya: 2.1.0
+         */
+        const App = (() => {
+            'use strict';
+
+            // ============================
+            // STATE & CONFIGURATION
+            // ============================
+            const state = {
+                progress: {},
+                scores: {},
+                dailyActions: 0,
+                lastVisit: null,
+                quizzesAttempted: 0,
+                quizzesCorrect: 0,
+                lessonsViewed: 0,
+                currentStreak: 0,
+                userName: 'Mehmon',
+                badges: [],
+                settings: {
+                    animations: true,
+                    night: true,
+                    daily: true,
+                    autosave: true
+                },
+                version: '2.1.0',
+                createdAt: Date.now()
+            };
+
+            const outputs = {
+                'py1': 'Salom, Python!\nAzizning yoshi 20 da.',
+                'py2': 'B\nQadam: 1\nQadam: 2\nQadam: 3',
+                'py3': 'Yuzasi: 78.54',
+                'j1': 'Salom, Java!\nZarinaning yoshi 25',
+                'j2': "O'rganilmoqda: Java\nO'rganilmoqda: Python\nO'rganilmoqda: JS",
+                'js1': 'Yuzasi: 78.5',
+                'js2': '[DOM] Tugma bosildi\nFon o\'zgardi!',
+                'sql1': 'Table created.\n1 row inserted.\nResult: [ {name: "Ali", age: 22} ]',
+                'cpp1': 'Yoshingizni kiriting: 22\nSiz 22 yoshdasiz.'
+            };
+
+            const badgeMap = {
+                starter: { name: '🌱 Boshlovchi', color: 'badge-pink', req: 50 },
+                dev: { name: '💻 Dasturchi', color: 'badge-blue', req: 200 },
+                master: { name: '🏆 Usta', color: 'badge-green', req: 400 },
+                quiz: { name: '📝 Testchi', color: 'badge-pink', req: 10, type: 'quizzes' },
+                streak: { name: '🔥 Streak', color: 'badge-orange', req: 3, type: 'streak' },
+                glossary: { name: '📚 Olim', color: 'badge-blue', req: 5, type: 'glossary' }
+            };
+
+            // ============================
+            // INITIALIZATION
+            // ============================
+            const init = () => {
+                loadState();
+                setupEventListeners();
+                renderProgress();
+                renderBadges();
+                updateProfile();
+                checkDailyReset();
+                setupGlossarySearch();
+                setupKeyboardShortcuts();
+                console.log('🚀 CodeUz Pro yuklandi. O\'rganishni boshlang!');
+                showNotification('✅ Tizim ishga tushdi. Omad!', 'success');
+            };
+
+            const loadState = () => {
+                try {
+                    const saved = localStorage.getItem('codeuz_state');
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        Object.assign(state, parsed);
+                    }
+                    if (!state.lastVisit) {
+                        state.lastVisit = new Date().toISOString();
+                        saveState();
+                    }
+                } catch (e) {
+                    console.warn('State yuklashda xato:', e);
+                    resetState();
+                }
+            };
+
+            const saveState = () => {
+                if (state.settings.autosave) {
+                    try {
+                        localStorage.setItem('codeuz_state', JSON.stringify(state));
+                    } catch (e) {
+                        console.error('State saqlashda xato:', e);
+                    }
+                }
+            };
+
+            const resetState = () => {
+                state.progress = {};
+                state.scores = {};
+                state.dailyActions = 0;
+                state.lastVisit = new Date().toISOString();
+                state.quizzesAttempted = 0;
+                state.quizzesCorrect = 0;
+                state.lessonsViewed = 0;
+                state.currentStreak = 0;
+                state.badges = [];
+                saveState();
+                location.reload();
+            };
+
+            // ============================
+            // EVENT LISTENERS
+            // ============================
+            const setupEventListeners = () => {
+                document.getElementById('navTabs').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.tab-btn');
+                    if (!btn) return;
+                    switchTab(btn.dataset.target);
+                });
+
+                document.getElementById('searchInput').addEventListener('input', debounce((e) => {
+                    filterContent(e.target.value.toLowerCase());
+                }, 300));
+
+                document.getElementById('helpBtn').addEventListener('click', () => openModal('helpModal'));
+                document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+                
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeAllModals();
+                    if (e.ctrlKey && e.key === 'k') { e.preventDefault(); document.getElementById('searchInput').focus(); }
+                    if (e.ctrlKey && e.key === 's') { e.preventDefault(); saveState(); showNotification('💾 Progress saqlandi', 'info'); }
+                });
+
+                window.addEventListener('beforeunload', saveState);
+                window.addEventListener('resize', debounce(() => {
+                    if (window.innerWidth < 768) document.querySelector('.sidebar').style.position = 'static';
+                }, 100));
+            };
+
+            const setupKeyboardShortcuts = () => {
+                let tabIndex = 0;
+                const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Tab' && !e.shiftKey && document.activeElement === document.body) {
+                        e.preventDefault();
+                        tabIndex = (tabIndex + 1) % tabs.length;
+                        tabs[tabIndex].click();
+                        tabs[tabIndex].focus();
+                    }
+                    if (e.key === 'Tab' && e.shiftKey && document.activeElement === document.body) {
+                        e.preventDefault();
+                        tabIndex = (tabIndex - 1 + tabs.length) % tabs.length;
+                        tabs[tabIndex].click();
+                        tabs[tabIndex].focus();
+                    }
+                });
+            };
+
+            const setupGlossarySearch = () => {
+                const input = document.getElementById('glossarySearch');
+                if (input) {
+                    input.addEventListener('input', (e) => {
+                        const q = e.target.value.toLowerCase();
+                        document.querySelectorAll('.glossary-item').forEach(item => {
+                            item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+                        });
+                    });
+                }
+            };
+
+            // ============================
+            // UI CONTROLLERS
+            // ============================
+            const switchTab = (targetId) => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelector(`.tab-btn[data-target="${targetId}"]`).classList.add('active');
+                
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(targetId);
+                if (target) target.classList.add('active');
+                
+                trackAction('view');
+                updateDailyUI();
+            };
+
+            const openModal = (id) => {
+                const modal = document.getElementById(id);
+                if (modal) modal.classList.add('active');
+            };
+
+            const closeModal = (id) => {
+                const modal = document.getElementById(id);
+                if (modal) modal.classList.remove('active');
+            };
+
+            const closeAllModals = () => {
+                document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+            };
+
+            const showNotification = (text, type = 'info') => {
+                const notif = document.getElementById('notification');
+                const icon = document.getElementById('notifIcon');
+                const txt = document.getElementById('notifText');
+                
+                txt.textContent = text;
+                icon.textContent = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+                notif.classList.add('show');
+                
+                setTimeout(() => notif.classList.remove('show'), 3000);
+            };
+
+            const toggleTheme = () => {
+                const btn = document.getElementById('themeToggle');
+                state.settings.night = !state.settings.night;
+                btn.textContent = state.settings.night ? '🌙' : '☀️';
+                if (!state.settings.night) {
+                    document.body.style.filter = 'invert(0.9) hue-rotate(180deg)';
+                } else {
+                    document.body.style.filter = '';
+                }
+                saveState();
+                showNotification(state.settings.night ? '🌙 Tungi rejim yoqildi' : '☀️ Kunlik rejim yoqildi', 'info');
+            };
+
+            const toggleSetting = (el, key) => {
+                el.classList.toggle('active');
+                state.settings[key] = el.classList.contains('active');
+                saveState();
+                showNotification(`⚙️ ${key} sozlamasi o'zgartirildi`, 'info');
+            };
+
+            // ============================
+            // CORE LOGIC
+            // ============================
+            const copy = (btn) => {
+                const code = btn.closest('.code-block').querySelector('code').textContent;
+                navigator.clipboard.writeText(code.trim()).then(() => {
+                    btn.textContent = '✅ Nusxalandi';
+                    setTimeout(() => btn.textContent = 'Nusxalash', 1200);
+                    trackAction('copy');
+                }).catch(() => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = code;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    btn.textContent = '✅ Nusxalandi';
+                    setTimeout(() => btn.textContent = 'Nusxalash', 1200);
+                    trackAction('copy');
+                });
+            };
+
+            const runCode = (btn, key) => {
+                const terminal = btn.nextElementSibling;
+                terminal.classList.remove('active');
+                terminal.innerHTML = '<span class="loading-spinner"></span> Ishga tushirilmoqda...';
+                terminal.style.display = 'block';
+                
+                setTimeout(() => {
+                    terminal.innerHTML = `> ${outputs[key] || 'Natija muvaffaqiyatli.'}\n> [Jarayon 0.04s da tugadi] ✅`;
+                    terminal.classList.add('active');
+                    trackAction('run');
+                }, 600);
+            };
+
+            const checkQuiz = (el, isCorrect) => {
+                const container = el.closest('.quiz-container');
+                container.querySelectorAll('.quiz-opt').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong');
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                const res = container.querySelector('.quiz-result');
+                if (isCorrect) {
+                    el.classList.add('correct');
+                    res.textContent = '✅ To\'g\'ri! +10 ball';
+                    res.style.color = 'var(--text-success)';
+                    trackAction('quiz_correct');
+                } else {
+                    el.classList.add('wrong');
+                    const correctOpt = container.querySelectorAll('.quiz-opt')[1];
+                    if(correctOpt) correctOpt.classList.add('correct');
+                    res.textContent = '❌ Noto\'g\'ri. To\'g\'ri javob ko\'rsatildi.';
+                    res.style.color = 'var(--text-error)';
+                    trackAction('quiz_wrong');
+                }
+            };
+
+            const trackAction = (type) => {
+                state.dailyActions++;
+                if (type === 'quiz_correct') state.quizzesCorrect++;
+                if (type === 'view') state.lessonsViewed = Math.min(state.lessonsViewed + 1, 50);
+                
+                const langMap = { copy: 'python', run: 'java', view: 'javascript', quiz_correct: 'sql', quiz_wrong: 'cpp' };
+                if (langMap[type]) {
+                    state.progress[langMap[type]] = Math.min(100, (state.progress[langMap[type]] || 0) + 2);
+                }
+                
+                updateDailyUI();
+                renderProgress();
+                checkBadges();
+                saveState();
+            };
+
+            const updateDailyUI = () => {
+                document.getElementById('dailyCount').textContent = state.dailyActions;
+                document.getElementById('dailyBar').style.width = `${Math.min(100, (state.dailyActions / 5) * 100)}%`;
+            };
+
+            const checkDailyReset = () => {
+                const today = new Date().toDateString();
+                const last = state.lastVisit ? new Date(state.lastVisit).toDateString() : '';
+                if (today !== last) {
+                    if (state.dailyActions >= 3) state.currentStreak++;
+                    else if (today !== last) state.currentStreak = 0;
+                    
+                    state.dailyActions = 0;
+                    state.lastVisit = new Date().toISOString();
+                    saveState();
+                    updateDailyUI();
+                }
+            };
+
+            // ============================
+            // PROGRESS & PROFILE
+            // ============================
+            const renderProgress = () => {
+                const langs = ['python', 'java', 'javascript', 'sql', 'cpp'];
+                langs.forEach(lang => {
+                    const el = document.getElementById(`prog-${lang === 'javascript' ? 'js' : lang}`);
+                    if (el) el.textContent = `${Math.min(100, (state.progress[lang] || 0))}%`;
+                });
+                document.getElementById('prog-test').textContent = `${Math.min(100, state.quizzesAttempted * 2)}%`;
+            };
+
+            const calculateTotalScore = () => {
+                return state.quizzesCorrect * 10 + Object.values(state.progress || {}).reduce((a,b)=>a+b,0);
+            };
+
+            const updateProfile = () => {
+                document.getElementById('userName').textContent = state.userName || 'Mehmon';
+                document.getElementById('joinDate').textContent = `Ro'yxatdan o'tgan: ${new Date(state.lastVisit).toLocaleDateString('uz-UZ')}`;
+                document.getElementById('totalScore').textContent = calculateTotalScore();
+                document.getElementById('testsCompleted').textContent = state.quizzesCorrect || 0;
+                document.getElementById('lessonsViewed').textContent = state.lessonsViewed || 0;
+                document.getElementById('currentStreak').textContent = state.currentStreak || 0;
+                
+                document.getElementById('toggleAnimations').classList.toggle('active', state.settings.animations);
+                document.getElementById('toggleNightMode').classList.toggle('active', state.settings.night);
+                document.getElementById('toggleDaily').classList.toggle('active', state.settings.daily);
+                document.getElementById('toggleAutoSave').classList.toggle('active', state.settings.autosave);
+            };
+
+            const checkBadges = () => {
+                const score = calculateTotalScore();
+                const newBadges = [];
+                for (const [key, val] of Object.entries(badgeMap)) {
+                    if (!state.badges.includes(key)) {
+                        const req = val.type === 'quizzes' ? state.quizzesCorrect : 
+                                   val.type === 'streak' ? state.currentStreak : score;
+                        if (req >= val.req) newBadges.push(key);
+                    }
+                }
+                if (newBadges.length > 0) {
+                    state.badges.push(...newBadges);
+                    newBadges.forEach(b => showNotification(`🏆 Yangi yutuq: ${badgeMap[b].name}`, 'success'));
+                    saveState();
+                }
+                renderBadges();
+            };
+
+            const renderBadges = () => {
+                const container = document.getElementById('badgesContainer');
+                if (!container) return;
+                container.innerHTML = '';
+                if (state.badges.length === 0) {
+                    container.innerHTML = '<span style="color:var(--text-muted)">Hali yutuq yo\'q. Darslarni o\'qing va testlarni yeching!</span>';
+                    return;
+                }
+                state.badges.forEach(b => {
+                    if (badgeMap[b]) {
+                        const span = document.createElement('span');
+                        span.className = `badge ${badgeMap[b].color}`;
+                        span.textContent = badgeMap[b].name;
+                        container.appendChild(span);
+                    }
+                });
+            };
+
+            // ============================
+            // SEARCH & FILTER
+            // ============================
+            const filterContent = (query) => {
+                if (!query) {
+                    document.querySelectorAll('.card, .glossary-item').forEach(el => el.style.display = '');
+                    return;
+                }
+                document.querySelectorAll('.card, .glossary-item').forEach(el => {
+                    const text = el.textContent.toLowerCase();
+                    el.style.display = text.includes(query) ? '' : 'none';
+                });
+            };
+
+            // ============================
+            // EXPORT & IMPORT
+            // ============================
+            const exportStats = () => {
+                const data = JSON.stringify(state, null, 2);
+                const blob = new Blob([data], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = `codeuz-stats-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showNotification('📥 Statistika yuklab olindi', 'success');
+            };
+
+            const importStats = () => {
+                const input = document.createElement('input');
+                input.type = 'file'; input.accept = '.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        try {
+                            const data = JSON.parse(ev.target.result);
+                            Object.assign(state, data);
+                            saveState();
+                            updateProfile();
+                            renderProgress();
+                            renderBadges();
+                            showNotification('📤 Statistika muvaffaqiyatli yuklandi', 'success');
+                        } catch (err) {
+                            showNotification('❌ Fayl formati noto\'g\'ri', 'error');
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            };
+
+            // ============================
+            // UTILITIES
+            // ============================
+            const debounce = (func, wait) => {
+                let timeout;
+                return function(...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), wait);
+                };
+            };
+
+            const resetProgress = () => {
+                if (confirm('Barcha progress va balllar o\'chiriladi. Davom etasizmi?')) {
+                    localStorage.removeItem('codeuz_state');
+                    showNotification('🔄 Boshlab ketildi', 'info');
+                    setTimeout(() => location.reload(), 500);
+                }
+            };
+
+            // Public API
+            return {
+                init, copy, runCode, checkQuiz,
+                closeModal, resetProgress, exportStats, importStats,
+                toggleSetting
+            };
+        })();
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', () => App.init());
+    </script>
+</body>
+</html>
